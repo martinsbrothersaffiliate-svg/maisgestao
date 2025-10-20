@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----- Layout estável no mobile ----- */
+html, body, #root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overscroll-behavior-y: none; /* reduz “pulos” no iOS */
+  overflow-x: hidden;          /* impede empurrão lateral */
+}
+
+/* Reserva espaço fixo p/ a barra de rolagem (evita “alarga/estreita”) */
+main {
+  scrollbar-gutter: stable both-edges;
+}
+
+/* Evita que qualquer filho altere a largura por box-model inconsistente */
+#app-shell, #app-shell * {
+  box-sizing: border-box;
+}
+
+/* ========== Fix texto no tema escuro ==========
+   Mantém texto escuro dentro de containers brancos
+   (cards, boxes, seções com bg branco) mesmo no modo dark.
+   Coloque ao FINAL do seu CSS para ter prioridade.           */
+   :root { --card-text-dark: #0f172a; } /* slate-900 */
+
+   /* Cartões/áreas com fundo branco */
+   .dark .bg-white,
+   .dark .bg-white * {
+     color: var(--card-text-dark) !important;
+   }
+   
+   /* Refinos para tons de cinza comuns (Tailwind-like) */
+   .dark .bg-white .text-gray-500 { color: #6b7280 !important; } /* slate-500 */
+   .dark .bg-white .text-gray-600 { color: #4b5563 !important; } /* slate-600 */
+   .dark .bg-white .text-gray-700 { color: #374151 !important; } /* slate-700 */
+   .dark .bg-white .text-gray-800 { color: #1f2937 !important; } /* slate-800 */
+   
+   /* Evita herdar 'text-white' no body ao entrar no dark */
+   .dark body { color: inherit !important; }
+   /* ===== Paleta do app */
+:root{
+  --primary: #2563eb;   /* azul */
+  --primary-hover:#1e54c6;
+  --neutral-800:#0f172a; /* texto escuro em cards */
+}
+
+/* Mantém texto escuro em cartões brancos no dark (fix anterior) */
+.dark .bg-white,
+.dark .bg-white *{ color: var(--neutral-800) !important; }
+
+/* ===== Retema os botões pretos para azul (sem trocar JSX) */
+.bg-black{
+  background: var(--primary) !important;
+  border-color: var(--primary-hover) !important;
+  color: #fff !important;
+}
+.bg-black:hover{ background: var(--primary-hover) !important; }
+
+/* Se algum botão preto tiver ícone/children com classe que força cor, garanta branco */
+.bg-black *{ color:#fff !important; }
+
+/* Botões “brancos” com borda – melhor contraste no dark */
+.btn-white,
+button.rounded-md.border.bg-white,
+a.rounded-md.border.bg-white{
+  background:#ffffff !important;
+  color: var(--neutral-800) !important;
+  border-color:#e5e7eb !important;
+}
+.dark .btn-white,
+.dark button.rounded-md.border.bg-white,
+.dark a.rounded-md.border.bg-white{
+  background:#111827 !important;     /* cinza-900 */
+  color:#e5e7eb !important;           /* cinza-300 */
+  border-color:#374151 !important;    /* cinza-700 */
+}
+
+/* Só por garantia: nunca deixar texto preto em botões escuros no dark */
+.dark .bg-black, .dark .bg-black *{ color:#fff !important; }
+
+   
